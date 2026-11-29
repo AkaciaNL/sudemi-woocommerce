@@ -4,7 +4,7 @@ Tags: woocommerce, marketplace, ai, chatgpt, product feed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.13
+Stable tag: 1.4.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Use the Support page inside the plugin, or the seller guides at https://sudemi.c
 
 == Upgrade Notice ==
 
+= 1.4.14 =
+When sudemi holds back a catalogue sync that would remove many products, the plugin's log now says where to confirm it: on sudemi.com, seller portal > Selling > Shops & connections > Held catalogue updates.
+
 = 1.4.13 =
 The plugin's own "Text the buyer types" can have a price for sudemi buyers (for example 20.00 for a name to print), shown to the buyer as its own amount. sudemi also gets each product's own name, so all sizes and colours show under one name.
 
@@ -161,6 +164,9 @@ Sizes and colours of one product now show to buyers as one product with a choice
 Clearer WordPress.org description, a list of every call to sudemi (External services), and screenshots. No change in how the plugin works.
 
 == Changelog ==
+
+= 1.4.14 =
+* A catalogue sync that sudemi holds back (it would remove many of your listed products at once) no longer tells you to contact sudemi support. The log now says where to release it yourself: on sudemi.com, seller portal > Selling > Shops & connections > Held catalogue updates. There you remove those products from sudemi, or keep them if they were removed from your shop by mistake. In all twelve languages.
 
 = 1.4.13 =
 * The text the buyer types, set on the product's sudemi tab, can now have a price: "Price for sudemi buyers", next to the text's name, longest length and "Text required". Enter it the way you enter your product prices (with or without tax, as your shop is set up); sudemi adds it, with your tax as your shop shows its prices, to every item for which the buyer types the text, and shows it to the buyer as its own amount (for example a T-shirt at 19.95 plus 20.00 for a name to print). A minus sign gives a discount per item; the item price never goes below 0. Leave it empty and the text stays free, as before. Your own shop's checkout does not charge it: WooCommerce has no price for this setting.

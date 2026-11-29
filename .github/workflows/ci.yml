@@ -26,7 +26,7 @@ jobs:
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/requests-test.php"
       - name: Variations (every "Any" value its own listing, the exact variation on the order, parent name)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/variants-test.php"
-      - name: Texts the buyer types (add-on plugins, own setting with its price, order line), version 1.4.13
+      - name: Texts the buyer types (add-on plugins, own setting with its price, order line), version 1.4.14
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/personalisation-test.php"
       - name: Product data (sale window, availability, dimensions, quantities, quantity prices)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/product-data-test.php"

@@ -236,11 +236,12 @@ final class Sudemi_Sync {
 		delete_option( self::OPTION_STATE );
 		if ( isset( $committed['body']['status'] ) && 'held' === $committed['body']['status'] ) {
 			// Not applied: it would take a large share of this shop's live products off sudemi,
-			// which sudemi does not do without a person confirming it.
+			// which sudemi does not do without a person confirming it. The shop owner confirms or
+			// discards it on the sudemi seller portal (Held catalogue updates), not support.
 			Sudemi_Logger::warn(
 				sprintf(
 					/* translators: 1: products that would be removed, 2: products listed now. */
-					__( 'The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, contact sudemi support (support@sudemi.com).', 'sudemi-connector' ),
+					__( 'The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates.', 'sudemi-connector' ),
 					isset( $committed['body']['would_delist'] ) ? (int) $committed['body']['would_delist'] : 0,
 					isset( $committed['body']['live_products'] ) ? (int) $committed['body']['live_products'] : 0
 				)

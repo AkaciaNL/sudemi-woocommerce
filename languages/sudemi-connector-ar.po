@@ -902,8 +902,8 @@ msgstr "تحديثات طلبات بالانتظار"
 msgid "Shipped, delivered or cancelled orders that sudemi has not heard about yet. They are sent again on every report until sudemi answers."
 msgstr "طلبات شُحنت أو سُلّمت أو أُلغيت ولم يعلم بها sudemi بعد. تُرسل مجددًا مع كل إبلاغ حتى يرد sudemi."
 
-msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, contact sudemi support (support@sudemi.com)."
-msgstr "مزامنة الكتالوج معلّقة: كانت ستزيل %1$d من أصل %2$d منتجًا معروضًا على sudemi، لذلك لم يتغير شيء. إذا كانت هذه المنتجات قد أُزيلت فعلًا من هذا المتجر، فتواصل مع دعم sudemi (support@sudemi.com)."
+msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates."
+msgstr "مزامنة الكتالوج معلّقة: كانت ستزيل %1$d من أصل %2$d منتجًا معروضًا على sudemi، لذلك لم يتغير شيء. إذا كانت هذه المنتجات قد أُزيلت فعلًا من هذا المتجر، فأكّد ذلك على sudemi.com: بوابة البائعين > البيع > المتاجر والاتصالات > تحديثات الكتالوج المعلّقة."
 
 msgid "WP-Cron is still visit-driven on this site. It works on busy shops, but a real cron job is more reliable."
 msgstr "ما زال WP-Cron في هذا الموقع يعتمد على الزيارات. هذا يعمل في المتاجر المزدحمة، لكن مهمة cron حقيقية أكثر موثوقية."
