@@ -19,6 +19,18 @@ function wp_json_encode( $data ) {
 }
 
 require __DIR__ . '/../includes/class-sudemi-variants.php';
+require __DIR__ . '/../includes/class-sudemi-sync.php';
+
+/** A product or variation with a name (test double of WC_Product). */
+final class Named_Product {
+	private $name;
+	public function __construct( $name ) {
+		$this->name = $name;
+	}
+	public function get_name() {
+		return $this->name;
+	}
+}
 
 $failures = 0;
 function expect( $label, $actual, $expected ) {
@@ -124,6 +136,13 @@ $t0 = microtime( true );
 $c  = Sudemi_Variants::choices( array( 'a' => '', 'b' => '', 'c' => '' ), $big, array( 1 => array( 'a' => '', 'b' => '', 'c' => '' ) ), 1 );
 expect( 'cartesian product capped while building (listed: ' . Sudemi_Variants::MAX_PER_VARIATION . ')', count( $c ), Sudemi_Variants::MAX_PER_VARIATION );
 expect( 'and quickly (under 2 s)', microtime( true ) - $t0 < 2, true );
+
+// 1.4.13 (parentTitle): every listing carries the shop's own name of the product, without options.
+$shirt = new Named_Product( 'sudemi demo T-shirt' );
+expect( 'parentTitle of a variation: the variable product\'s name', Sudemi_Sync::parent_title( new Named_Product( 'sudemi demo T-shirt - S, White, Lycra' ), $shirt ), 'sudemi demo T-shirt' );
+expect( 'parentTitle of a simple product: its own name', Sudemi_Sync::parent_title( new Named_Product( 'Mug & saucer' ), null ), 'Mug & saucer' );
+$sync_src = (string) file_get_contents( __DIR__ . '/../includes/class-sudemi-sync.php' );
+expect( 'the product payload sends parentTitle', 1 === preg_match( '/\'parentTitle\'\s*=> self::parent_title\( \$product, \$parent_product \)/', $sync_src ), true );
 
 if ( $failures ) {
 	echo "\n$failures failure(s)\n";

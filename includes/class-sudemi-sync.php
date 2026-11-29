@@ -944,6 +944,9 @@ final class Sudemi_Sync {
 			'externalId'  => $parent_product ? Sudemi_Variants::external_id( $product_id, $own, $choice ) : (string) $product_id,
 			'sku'         => $product->get_sku(),
 			'title'       => self::title( $product, $parent_product, $own, $variant ),
+			// 1.4.13: the shop's own name of the product, without the options: the variable
+			// product's name for a variation, the product's own name otherwise.
+			'parentTitle' => self::parent_title( $product, $parent_product ),
 			// The variations of one variable product share its id: sudemi shows them as one
 			// product with a choice of sizes or colours. Null for a simple product.
 			'itemGroupId' => $parent_product ? (string) $parent_product->get_id() : null,
@@ -988,6 +991,17 @@ final class Sudemi_Sync {
 		// Excluded from the right of withdrawal (EU 2011/83 art. 16), with the reason; a
 		// variation carries its parent's setting. Omitted when the normal right applies.
 		return Sudemi_Withdrawal::apply( $payload, Sudemi_Withdrawal::for_product( $base_id ) );
+	}
+
+	/**
+	 * The shop's own name of a listing's product (1.4.13, parentTitle): the variable product's
+	 * name for a variation, the product's own name for a simple product. Taken as title is.
+	 *
+	 * @param WC_Product      $product        The product or variation.
+	 * @param WC_Product|null $parent_product The variable product of a variation.
+	 */
+	public static function parent_title( $product, $parent_product ) {
+		return (string) ( $parent_product ? $parent_product->get_name() : $product->get_name() );
 	}
 
 	/**
