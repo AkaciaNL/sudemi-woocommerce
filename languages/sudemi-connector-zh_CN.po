@@ -2248,6 +2248,14 @@ msgid "The buyer cannot order without typing it."
 msgstr "买家不填写就无法下单。"
 
 #: includes/class-sudemi-personalisation.php
+msgid "Price for sudemi buyers"
+msgstr "sudemi 买家价格"
+
+#: includes/class-sudemi-personalisation.php
+msgid "Added to the price of every item when a buyer on sudemi types this text, entered the way you enter your product prices (for example 20.00 for a name to print). A minus sign gives a discount per item. Leave empty when the text is free. Your own shop's checkout does not charge it."
+msgstr "当 sudemi 上的买家输入此文字时，加到每件商品的价格上；按您填写商品价格的方式填写（例如印名字收 20.00）。负号表示每件商品的折扣。文字免费时请留空。您自己商店的结账不收此费用。"
+
+#: includes/class-sudemi-personalisation.php
 msgid "sudemi asks the buyer for the text set on the product's sudemi tab."
 msgstr "sudemi 会向买家询问在商品的 sudemi 选项卡中设置的文字。"
 

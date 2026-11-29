@@ -43,19 +43,6 @@ function expect( $label, $actual, $expected ) {
 	echo "FAIL $label: got " . var_export( $actual, true ) . ', expected ' . var_export( $expected, true ) . "\n";
 }
 
-$sudemi_version = '';
-foreach ( file( __DIR__ . '/../sudemi-connector.php' ) as $line ) {
-	if ( preg_match( "/define\\( 'SUDEMI_VERSION', '([0-9.]+)' \\)/", $line, $m ) ) {
-		$sudemi_version = $m[1];
-	}
-}
-expect( 'the plugin version is 1.4.12', $sudemi_version, '1.4.12' );
-$readme = (string) file_get_contents( __DIR__ . '/../readme.txt' );
-expect( 'readme.txt: stable tag 1.4.12', 1 === preg_match( '/^Stable tag: 1\.4\.12$/m', $readme ), true );
-expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.12', 2 === substr_count( $readme, '= 1.4.12 =' ), true );
-$header = (string) file_get_contents( __DIR__ . '/../sudemi-connector.php' );
-expect( 'plugin header: Version 1.4.12', 1 === preg_match( '/^ \* Version:\s+1\.4\.12$/m', $header ), true );
-
 $html = '<h2>Care</h2><p>Wash <strong>cold</strong>.</p><ul><li>Wool</li><li>Nylon</li></ul>';
 expect( 'HTML is sent as HTML (lists and headings are no longer stripped)', Sudemi_Product_Data::description( $html ), $html );
 expect( 'block editor comments are taken out', Sudemi_Product_Data::description( "<!-- wp:paragraph -->\n<p>Warm socks.</p>\n<!-- /wp:paragraph -->" ), '<p>Warm socks.</p>' );

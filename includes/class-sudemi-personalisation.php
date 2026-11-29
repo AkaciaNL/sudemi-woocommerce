@@ -4,11 +4,11 @@
  *
  * Read from the shop's add-on plugin when it has one (Sudemi_Addons). For a shop without one,
  * WooCommerce itself has no field for it, so this plugin's own setting lives on the product's sudemi tab: the
- * label the buyer is asked ("Name to print"), the longest text and whether it is required. On a
- * variable product it applies to the variations ticked "Buyer types a text" (for example the
- * "Custom name: Yes" variations, which carry the extra price themselves). sudemi asks the buyer
- * for the text and sends it with the order; it is written on the order line, where the shop
- * reads it when making the item.
+ * label the buyer is asked ("Name to print"), the longest text, whether it is required and (1.4.13)
+ * its price for sudemi buyers, added to every item when the buyer types the text. On a variable
+ * product it applies to the variations ticked "Buyer types a text". sudemi asks the buyer for the
+ * text, charges its price and sends both with the order; the text is written on the order line,
+ * where the shop reads it when making the item, and the line is booked at the price paid.
  *
  * @package Sudemi
  */
@@ -20,11 +20,14 @@ final class Sudemi_Personalisation {
 	const META_LABEL     = '_sudemi_personalisation_label';
 	const META_MAX       = '_sudemi_personalisation_max';
 	const META_REQUIRED  = '_sudemi_personalisation_required';
+	/** 1.4.13: the price per item for sudemi buyers, as the shop enters its prices; unset = free. */
+	const META_PRICE     = '_sudemi_personalisation_price';
 	const META_VARIATION = '_sudemi_personalisation';
 
 	const FIELD_LABEL     = 'sudemi_personalisation_label';
 	const FIELD_MAX       = 'sudemi_personalisation_max';
 	const FIELD_REQUIRED  = 'sudemi_personalisation_required';
+	const FIELD_PRICE     = 'sudemi_personalisation_price';
 	const FIELD_VARIATION = 'sudemi_personalisation';
 
 	/** The key of the one text this plugin asks for. */
@@ -45,8 +48,7 @@ final class Sudemi_Personalisation {
 	 * What sudemi asks the buyer for, for one listing: [{key, label, required, maxLength,
 	 * priceMinor}], or an empty list. From the shop's add-on plugin (Sudemi_Addons: every listing
 	 * of the product, each with its add-on price) and from this plugin's own setting (for a
-	 * variation only when it is ticked; its price is 0, because the extra price is the price of
-	 * the variation that carries it).
+	 * variation only when it is ticked; with its price for sudemi buyers, 0 when none is set).
 	 *
 	 * @param WC_Product      $product        The product or variation.
 	 * @param WC_Product|null $parent_product The variable product of a variation.
@@ -129,7 +131,7 @@ final class Sudemi_Personalisation {
 				$label,
 				get_post_meta( (int) $base->get_id(), self::META_MAX, true ),
 				'yes' === get_post_meta( (int) $base->get_id(), self::META_REQUIRED, true ),
-				0
+				self::own_minor( $product, get_post_meta( (int) $base->get_id(), self::META_PRICE, true ) )
 			);
 		}
 		$capped = self::cap( $fields );
@@ -243,6 +245,38 @@ final class Sudemi_Personalisation {
 		);
 		$minor = (int) Sudemi_Currency::to_minor( $with_tax, Sudemi_Currency::shop_currency() );
 		return $amount < 0 ? -$minor : $minor;
+	}
+
+	/**
+	 * A stored or typed price of this plugin's own field ("20", "20,00", "-1.50") as a number; 0
+	 * for anything else (unset, not a number, not finite). Pure.
+	 */
+	public static function own_price( $value ) {
+		$value = is_scalar( $value ) ? trim( str_replace( ',', '.', (string) $value ) ) : '';
+		if ( '' === $value || ! is_numeric( $value ) || ! is_finite( (float) $value ) ) {
+			return 0.0;
+		}
+		return (float) $value;
+	}
+
+	/**
+	 * The price of this plugin's own field for one listing, in minor units, with tax as the shop
+	 * shows its prices (the same way as an add-on's price, addon_minor()): entered like the
+	 * shop's product prices, with or without tax, and taxed with the listing's tax class. Per
+	 * item; negative is a discount per item (sudemi never takes the unit price below 0). 0 when
+	 * no price is set.
+	 *
+	 * @param WC_Product $product The product or variation the listing is.
+	 * @param mixed      $stored  META_PRICE as stored.
+	 */
+	public static function own_minor( $product, $stored ) {
+		return self::addon_minor(
+			$product,
+			array(
+				'price'   => self::own_price( $stored ),
+				'percent' => 0,
+			)
+		);
 	}
 
 	/**
@@ -362,6 +396,18 @@ final class Sudemi_Personalisation {
 				'description' => __( 'The buyer cannot order without typing it.', 'sudemi-connector' ),
 			)
 		);
+		$price = self::own_price( get_post_meta( (int) $post_id, self::META_PRICE, true ) );
+		woocommerce_wp_text_input(
+			array(
+				'id'          => self::FIELD_PRICE,
+				'label'       => __( 'Price for sudemi buyers', 'sudemi-connector' ),
+				'data_type'   => 'price',
+				'value'       => 0.0 === $price ? '' : wc_format_localized_price( (string) $price ),
+				'placeholder' => '0',
+				'description' => __( 'Added to the price of every item when a buyer on sudemi types this text, entered the way you enter your product prices (for example 20.00 for a name to print). A minus sign gives a discount per item. Leave empty when the text is free. Your own shop\'s checkout does not charge it.', 'sudemi-connector' ),
+				'desc_tip'    => false,
+			)
+		);
 	}
 
 	/**
@@ -387,6 +433,12 @@ final class Sudemi_Personalisation {
 		}
 		update_post_meta( $post_id, self::META_MAX, $max );
 		update_post_meta( $post_id, self::META_REQUIRED, isset( $_POST[ self::FIELD_REQUIRED ] ) ? 'yes' : 'no' );
+		$price = isset( $_POST[ self::FIELD_PRICE ] ) ? self::own_price( wc_format_decimal( sanitize_text_field( wp_unslash( $_POST[ self::FIELD_PRICE ] ) ) ) ) : 0.0;
+		if ( 0.0 === $price ) {
+			delete_post_meta( $post_id, self::META_PRICE );
+		} else {
+			update_post_meta( $post_id, self::META_PRICE, wc_format_decimal( (string) $price ) );
+		}
 		$after = self::stored( $post_id );
 		if ( $before !== $after && Sudemi_Client::is_connected() ) {
 			// The price push on a save carries price and stock only: a full sync carries this.
@@ -399,6 +451,7 @@ final class Sudemi_Personalisation {
 			(string) get_post_meta( $post_id, self::META_LABEL, true ),
 			(string) get_post_meta( $post_id, self::META_MAX, true ),
 			(string) get_post_meta( $post_id, self::META_REQUIRED, true ),
+			(string) get_post_meta( $post_id, self::META_PRICE, true ),
 		);
 	}
 

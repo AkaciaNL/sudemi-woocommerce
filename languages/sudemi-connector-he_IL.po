@@ -2255,6 +2255,14 @@ msgid "The buyer cannot order without typing it."
 msgstr "הקונה לא יכול להזמין בלי להקליד אותו."
 
 #: includes/class-sudemi-personalisation.php
+msgid "Price for sudemi buyers"
+msgstr "מחיר לקוני sudemi"
+
+#: includes/class-sudemi-personalisation.php
+msgid "Added to the price of every item when a buyer on sudemi types this text, entered the way you enter your product prices (for example 20.00 for a name to print). A minus sign gives a discount per item. Leave empty when the text is free. Your own shop's checkout does not charge it."
+msgstr "מתווסף למחיר כל פריט כשקונה ב-sudemi מקליד את הטקסט, ומוזן כפי שאתם מזינים את מחירי המוצרים (למשל 20.00 על שם להדפסה). סימן מינוס נותן הנחה לכל פריט. השאירו ריק אם הטקסט בחינם. הקופה של החנות שלכם אינה גובה אותו."
+
+#: includes/class-sudemi-personalisation.php
 msgid "sudemi asks the buyer for the text set on the product's sudemi tab."
 msgstr "sudemi מבקש מהקונה את הטקסט שהוגדר בלשונית sudemi של המוצר."
 

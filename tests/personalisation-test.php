@@ -18,6 +18,45 @@ defined( 'ABSPATH' ) || exit;
 
 require __DIR__ . '/../includes/class-sudemi-addons.php';
 require __DIR__ . '/../includes/class-sudemi-personalisation.php';
+require __DIR__ . '/../includes/class-sudemi-currency.php';
+
+// Test doubles of WordPress and WooCommerce for the listing's fields (for_listing()): post meta
+// from $meta, no add-on plugin active, and the shop's tax setting from $prices_include_tax (a
+// 21% rate when prices are entered without tax, as wc_get_price_including_tax() adds it).
+$meta               = array();
+$prices_include_tax = true;
+function get_post_meta( $id, $key, $single = false ) {
+	global $meta;
+	return isset( $meta[ $id ][ $key ] ) ? $meta[ $id ][ $key ] : '';
+}
+function get_option( $name, $default = false ) {
+	return $default;
+}
+function is_multisite() {
+	return false;
+}
+function get_woocommerce_currency() {
+	return 'EUR';
+}
+function wc_get_price_including_tax( $product, $args ) {
+	global $prices_include_tax;
+	$price = (float) $args['price'] * (int) $args['qty'];
+	return $prices_include_tax ? $price : round( $price * 1.21, 2 );
+}
+final class Fake_Product {
+	public $id;
+	public $price;
+	public function __construct( $id, $price ) {
+		$this->id    = $id;
+		$this->price = $price;
+	}
+	public function get_id() {
+		return $this->id;
+	}
+	public function get_price() {
+		return $this->price;
+	}
+}
 
 $failures = 0;
 function expect( $label, $actual, $expected ) {
@@ -305,6 +344,66 @@ $scr = Sudemi_Personalisation::screen( $un );
 expect( 'a required unread plugin: not listed, the message says the options could not be read', array( $scr['blocked_why'], false !== strpos( (string) $scr['blocked'], 'options could not be read; product not listed' ) ), array( Sudemi_Addons::REASON_PLUGIN, true ) );
 $scr = Sudemi_Personalisation::screen( array( $un[0] ) );
 expect( 'an optional unread plugin: a warning, still listed', array( $scr['blocked'], array_keys( $scr['left_out'] ) ), array( null, array( 'Add-on plugin woocommerce-product-options' ) ) );
+
+// The version that brings the price of the own field (1.4.13).
+$sudemi_version = '';
+foreach ( file( __DIR__ . '/../sudemi-connector.php' ) as $line ) {
+	if ( preg_match( "/define\\( 'SUDEMI_VERSION', '([0-9.]+)' \\)/", $line, $m ) ) {
+		$sudemi_version = $m[1];
+	}
+}
+expect( 'the plugin version is 1.4.13', $sudemi_version, '1.4.13' );
+$readme = (string) file_get_contents( __DIR__ . '/../readme.txt' );
+expect( 'readme.txt: stable tag 1.4.13', 1 === preg_match( '/^Stable tag: 1\.4\.13$/m', $readme ), true );
+expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.13', 2 === substr_count( $readme, '= 1.4.13 =' ), true );
+$header = (string) file_get_contents( __DIR__ . '/../sudemi-connector.php' );
+expect( 'plugin header: Version 1.4.13', 1 === preg_match( '/^ \* Version:\s+1\.4\.13$/m', $header ), true );
+
+// 1.4.13: this plugin's own field can carry a price for sudemi buyers (META_PRICE, per item, as
+// the shop enters its prices; with tax as the shop shows its prices, like an add-on's price).
+expect( 'own price: "20" is 20', Sudemi_Personalisation::own_price( '20' ), 20.0 );
+expect( 'own price: a decimal comma', Sudemi_Personalisation::own_price( '20,50' ), 20.5 );
+expect( 'own price: a discount stays negative', Sudemi_Personalisation::own_price( '-1.50' ), -1.5 );
+expect( 'own price: unset, empty or not a number is free', array( Sudemi_Personalisation::own_price( '' ), Sudemi_Personalisation::own_price( null ), Sudemi_Personalisation::own_price( 'abc' ), Sudemi_Personalisation::own_price( array( 5 ) ) ), array( 0.0, 0.0, 0.0, 0.0 ) );
+$tee     = new Fake_Product( 10, '19.95' );
+$tee_var = new Fake_Product( 11, '29.95' );
+$tee_off = new Fake_Product( 12, '19.95' );
+$meta    = array(
+	10 => array(
+		Sudemi_Personalisation::META_LABEL    => 'Name to print',
+		Sudemi_Personalisation::META_MAX      => '20',
+		Sudemi_Personalisation::META_REQUIRED => 'no',
+		Sudemi_Personalisation::META_PRICE    => '20.00',
+	),
+	11 => array( Sudemi_Personalisation::META_VARIATION => 'yes' ),
+	12 => array( Sudemi_Personalisation::META_VARIATION => 'no' ),
+);
+$prices_include_tax = true;
+$named              = array( 'key' => 'text', 'label' => 'Name to print', 'required' => false, 'maxLength' => 20, 'priceMinor' => 2000 );
+expect( 'own field with a price, prices entered with tax: priceMinor 2000 on a ticked variation', Sudemi_Personalisation::for_listing( $tee_var, $tee ), array( $named ) );
+expect( 'own field with a price on a simple product', Sudemi_Personalisation::for_listing( $tee, null ), array( $named ) );
+expect( 'a variation not ticked asks nothing', Sudemi_Personalisation::for_listing( $tee_off, $tee ), array() );
+$prices_include_tax = false;
+expect( 'prices entered without tax: the price is sent with tax, as the shop shows its prices (20.00 + 21% = 24.20)', Sudemi_Personalisation::for_listing( $tee_var, $tee )[0]['priceMinor'], 2420 );
+$meta[10][ Sudemi_Personalisation::META_PRICE ] = '-1.50';
+expect( 'a negative price is a discount per item, tax worked out on the amount (-1.50 + 21% = -1.82)', Sudemi_Personalisation::for_listing( $tee_var, $tee )[0]['priceMinor'], -182 );
+$prices_include_tax = true;
+unset( $meta[10][ Sudemi_Personalisation::META_PRICE ] );
+expect( 'no price set: the own field stays free (priceMinor 0)', Sudemi_Personalisation::for_listing( $tee_var, $tee )[0]['priceMinor'], 0 );
+$meta[10][ Sudemi_Personalisation::META_PRICE ] = 'abc';
+expect( 'a stored price that is not a number: free, never a guess', Sudemi_Personalisation::for_listing( $tee_var, $tee )[0]['priceMinor'], 0 );
+$meta[10][ Sudemi_Personalisation::META_PRICE ] = '20.00';
+// The order line: what the buyer typed is written under the label; the price is in the unit price
+// sudemi charged (the line is booked at the price paid), never added again; optional, so nothing
+// is missing when the buyer typed nothing.
+$own_fields = Sudemi_Personalisation::for_listing( $tee_var, $tee, true );
+$own_typed  = Sudemi_Personalisation::from_line( array( 'personalisation' => array( array( 'key' => 'text', 'label' => 'Name to print', 'value' => 'FC Porto', 'price_minor' => 2000 ) ) ) );
+expect( 'own priced field on the order line: under its label, no price added to the text', Sudemi_Addons::order_meta( $own_fields, $own_typed, $euro ), array( array( 'Name to print', 'FC Porto' ) ) );
+expect( 'own priced field: optional, nothing missing without a text', Sudemi_Personalisation::missing( $own_fields, array() ), null );
+expect( 'own priced field: never blocks the listing', Sudemi_Personalisation::blocked( $tee_var, $tee ), null );
+$personalisation_src = (string) file_get_contents( __DIR__ . '/../includes/class-sudemi-personalisation.php' );
+expect( 'the product tab has the price field and saves it', array( substr_count( $personalisation_src, "'id'          => self::FIELD_PRICE" ), substr_count( $personalisation_src, 'update_post_meta( $post_id, self::META_PRICE' ) ), array( 1, 1 ) );
+expect( 'a changed price makes the next sync send it (part of stored())', 1 === preg_match( '/private static function stored.*?META_PRICE/s', $personalisation_src ), true );
 
 if ( $failures ) {
 	echo "\n$failures failure(s)\n";

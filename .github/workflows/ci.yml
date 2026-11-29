@@ -24,13 +24,13 @@ jobs:
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/site-test.php"
       - name: Return requests
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/requests-test.php"
-      - name: Variations (every "Any" value its own listing, the exact variation on the order)
+      - name: Variations (every "Any" value its own listing, the exact variation on the order, parent name)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/variants-test.php"
-      - name: Texts the buyer types (add-on plugins, own setting, order line)
+      - name: Texts the buyer types (add-on plugins, own setting with its price, order line), version 1.4.13
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/personalisation-test.php"
       - name: Product data (sale window, availability, dimensions, quantities, quantity prices)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/product-data-test.php"
-      - name: Description sent as HTML (paragraphs, lists, headings), version 1.4.12
+      - name: Description sent as HTML (paragraphs, lists, headings)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/description-test.php"
       - name: Product photos (variation galleries from add-ons, https, at most 50)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/images-test.php"

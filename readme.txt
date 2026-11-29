@@ -4,7 +4,7 @@ Tags: woocommerce, marketplace, ai, chatgpt, product feed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.12
+Stable tag: 1.4.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Use the Support page inside the plugin, or the seller guides at https://sudemi.c
 
 == Upgrade Notice ==
 
+= 1.4.13 =
+The plugin's own "Text the buyer types" can have a price for sudemi buyers (for example 20.00 for a name to print), shown to the buyer as its own amount. sudemi also gets each product's own name, so all sizes and colours show under one name.
+
 = 1.4.12 =
 Product descriptions keep their paragraphs, lists and headings on sudemi: they are now sent as HTML, and sudemi keeps only simple formatting.
 Orders in another currency than the shop's (for example after changing the shop currency) are booked in their own currency instead of being declined.
@@ -158,6 +161,13 @@ Sizes and colours of one product now show to buyers as one product with a choice
 Clearer WordPress.org description, a list of every call to sudemi (External services), and screenshots. No change in how the plugin works.
 
 == Changelog ==
+
+= 1.4.13 =
+* The text the buyer types, set on the product's sudemi tab, can now have a price: "Price for sudemi buyers", next to the text's name, longest length and "Text required". Enter it the way you enter your product prices (with or without tax, as your shop is set up); sudemi adds it, with your tax as your shop shows its prices, to every item for which the buyer types the text, and shows it to the buyer as its own amount (for example a T-shirt at 19.95 plus 20.00 for a name to print). A minus sign gives a discount per item; the item price never goes below 0. Leave it empty and the text stays free, as before. Your own shop's checkout does not charge it: WooCommerce has no price for this setting.
+* Orders: the order line is booked at the price the buyer paid on sudemi, the text's price included, with the typed text on the line, as before.
+* So you no longer need extra variations (such as "Custom name: Yes") that carry the price of the text: one variation per size and colour, with the text and its price on top.
+* Every product is now sent with its own name as well (for a variation: the name of the variable product, without the size or colour), so sudemi shows all the variations of a product under one name.
+* Your products are sent again with the next hourly catalogue sync; nothing to do. The new texts in all twelve languages.
 
 = 1.4.12 =
 * Product descriptions are sent to sudemi as HTML instead of as text with every tag removed, so buyers see their paragraphs, bullet lists and headings. sudemi keeps only simple formatting (paragraphs, line breaks, lists, bold, italic and two heading sizes) and removes everything else itself: scripts, styles, embedded frames, images, links (their text stays) and every attribute. AI assistants still read the description as plain text.
