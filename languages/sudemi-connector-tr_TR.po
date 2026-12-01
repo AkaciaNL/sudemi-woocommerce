@@ -898,8 +898,8 @@ msgstr "Bekleyen sipariş güncellemeleri"
 msgid "Shipped, delivered or cancelled orders that sudemi has not heard about yet. They are sent again on every report until sudemi answers."
 msgstr "sudemi'nin henüz haberi olmayan gönderilmiş, teslim edilmiş veya iptal edilmiş siparişler. sudemi yanıt verene kadar her bildirimde yeniden gönderilirler."
 
-msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates."
-msgstr "Katalog eşitlemesi beklemede: sudemi'de listelenen %2$d üründen %1$d tanesini kaldıracaktı, bu yüzden hiçbir şey değiştirilmedi. Bu ürünler gerçekten bu mağazadan kaldırıldıysa bunu sudemi.com'da onaylayın: satıcı portalı > Satış > Mağazalar ve bağlantılar > Bekletilen katalog güncellemeleri."
+msgid "The catalogue sync left out %1$d of %2$d listed products. They are temporarily unavailable on sudemi until you choose \"Remove these products\" or \"Keep my products\" in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates (%3$s). New and changed products from this sync are already live."
+msgstr "Katalog eşitlemesi listelenen %2$d üründen %1$d tanesini dışarıda bıraktı. Bu ürünler, sudemi satıcı portalında \"Bu ürünleri kaldır\" veya \"Ürünlerimi koru\" seçeneğini seçene kadar sudemi'de geçici olarak satışta değil: Satış > Mağazalar ve bağlantılar > Bekletilen katalog güncellemeleri (%3$s). Bu eşitlemedeki yeni ve değişen ürünler zaten yayında."
 
 msgid "WP-Cron is still visit-driven on this site. It works on busy shops, but a real cron job is more reliable."
 msgstr "Bu sitede WP-Cron hâlâ ziyaretlere bağlı çalışıyor. Yoğun mağazalarda işe yarar, ancak gerçek bir cron görevi daha güvenilirdir."
@@ -2458,3 +2458,20 @@ msgstr "Bu iade girildiği haliyle sudemi'ye gönderilemez: içindeki bir ürün
 #, php-format
 msgid "The refund was set to %2$s instead of %1$s: sudemi gives back the units at the price paid, and an add-on charged once for the whole line only with the last unit of its item."
 msgstr "İade %1$s yerine %2$s olarak ayarlandı: sudemi adetleri ödenen fiyattan iade eder, tüm satır için bir kez alınan eklentiyi ise yalnızca ürünün son adetiyle birlikte."
+
+#: includes/class-sudemi-held-sync.php
+#, php-format
+msgid "%1$d of %2$d products are temporarily unavailable on sudemi"
+msgstr "%2$d üründen %1$d tanesi sudemi'de geçici olarak satışta değil"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Your shop's last full catalogue sync left these products out, so buyers cannot find or buy them on sudemi for now. Choose \"Remove these products\" if they are gone from your shop, or \"Keep my products\" to put them back on sale at once. You find this in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates."
+msgstr "Mağazanızın son tam katalog eşitlemesi bu ürünleri dışarıda bıraktı, bu yüzden alıcılar şu an onları sudemi'de bulamıyor ve satın alamıyor. Ürünler artık mağazanızda yoksa \"Bu ürünleri kaldır\" seçeneğini, hemen yeniden satışa koymak için \"Ürünlerimi koru\" seçeneğini seçin. Bunu sudemi satıcı portalında bulursunuz: Satış > Mağazalar ve bağlantılar > Bekletilen katalog güncellemeleri."
+
+#: includes/class-sudemi-held-sync.php
+msgid "For example:"
+msgstr "Örneğin:"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Decide in the sudemi seller portal"
+msgstr "sudemi satıcı portalında karar verin"

@@ -204,6 +204,10 @@ final class Sudemi_Heartbeat {
 		// copy is replaced (and emptied when the beat carries none).
 		Sudemi_Requests::replace( isset( $body['open_requests'] ) ? $body['open_requests'] : null );
 
+		// A held catalogue sync waiting for the owner's decision (products off sale until then):
+		// kept for the admin notice while the answer carries it, forgotten once it does not.
+		Sudemi_Held_Sync::remember( $body );
+
 		// Everything else that changed on sudemi (dispatch, delivery, refunds, cancellations,
 		// made on the portal or anywhere else), applied to the WooCommerce orders. With more
 		// waiting, a few more beats right away; the rest follows on the next run.

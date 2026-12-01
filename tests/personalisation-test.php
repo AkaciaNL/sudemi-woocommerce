@@ -345,23 +345,23 @@ expect( 'a required unread plugin: not listed, the message says the options coul
 $scr = Sudemi_Personalisation::screen( array( $un[0] ) );
 expect( 'an optional unread plugin: a warning, still listed', array( $scr['blocked'], array_keys( $scr['left_out'] ) ), array( null, array( 'Add-on plugin woocommerce-product-options' ) ) );
 
-// The plugin version (1.4.14: the held-sync message points to the seller portal).
+// The plugin version (1.4.15: held catalogue syncs, products temporarily unavailable, admin notice).
 $sudemi_version = '';
 foreach ( file( __DIR__ . '/../sudemi-connector.php' ) as $line ) {
 	if ( preg_match( "/define\\( 'SUDEMI_VERSION', '([0-9.]+)' \\)/", $line, $m ) ) {
 		$sudemi_version = $m[1];
 	}
 }
-expect( 'the plugin version is 1.4.14', $sudemi_version, '1.4.14' );
+expect( 'the plugin version is 1.4.15', $sudemi_version, '1.4.15' );
 $readme = (string) file_get_contents( __DIR__ . '/../readme.txt' );
-expect( 'readme.txt: stable tag 1.4.14', 1 === preg_match( '/^Stable tag: 1\.4\.14$/m', $readme ), true );
-expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.14', 2 === substr_count( $readme, '= 1.4.14 =' ), true );
+expect( 'readme.txt: stable tag 1.4.15', 1 === preg_match( '/^Stable tag: 1\.4\.15$/m', $readme ), true );
+expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.15', 2 === substr_count( $readme, '= 1.4.15 =' ), true );
 $header = (string) file_get_contents( __DIR__ . '/../sudemi-connector.php' );
-expect( 'plugin header: Version 1.4.14', 1 === preg_match( '/^ \* Version:\s+1\.4\.14$/m', $header ), true );
+expect( 'plugin header: Version 1.4.15', 1 === preg_match( '/^ \* Version:\s+1\.4\.15$/m', $header ), true );
 
-// 1.4.14: a held catalogue sync sends the shop owner to the seller portal, not to support.
+// 1.4.14/1.4.15: a held catalogue sync sends the shop owner to the seller portal, not to support.
 $sync_src = (string) file_get_contents( __DIR__ . '/../includes/class-sudemi-sync.php' );
-expect( 'held sync: points to Selling > Shops & connections > Held catalogue updates', false !== strpos( $sync_src, 'confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates.' ), true );
+expect( 'held sync: points to Selling > Shops & connections > Held catalogue updates', false !== strpos( $sync_src, 'in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates' ), true );
 expect( 'held sync: no longer sends the owner to support', false !== strpos( $sync_src, 'removed from this shop, contact sudemi support' ), false );
 
 // 1.4.13: this plugin's own field can carry a price for sudemi buyers (META_PRICE, per item, as

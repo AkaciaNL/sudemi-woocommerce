@@ -235,15 +235,21 @@ final class Sudemi_Sync {
 		}
 		delete_option( self::OPTION_STATE );
 		if ( isset( $committed['body']['status'] ) && 'held' === $committed['body']['status'] ) {
-			// Not applied: it would take a large share of this shop's live products off sudemi,
-			// which sudemi does not do without a person confirming it. The shop owner confirms or
-			// discards it on the sudemi seller portal (Held catalogue updates), not support.
+			// Held (owner 2026-11-30): the products this sync left out are a large share of the
+			// listed ones, so sudemi took them off sale at once ("temporarily unavailable") and
+			// waits for the shop owner to remove or keep them in the seller portal (Held
+			// catalogue updates). New and changed products in this sync are already live. The
+			// heartbeat carries the hold (held_sync) for the admin notice until it is decided.
+			$body    = $committed['body'];
+			$removed = isset( $body['removed_products'] ) ? (int) $body['removed_products'] : ( isset( $body['would_delist'] ) ? (int) $body['would_delist'] : 0 );
+			$listed  = isset( $body['listed_products'] ) ? (int) $body['listed_products'] : ( isset( $body['live_products'] ) ? (int) $body['live_products'] : 0 );
 			Sudemi_Logger::warn(
 				sprintf(
-					/* translators: 1: products that would be removed, 2: products listed now. */
-					__( 'The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates.', 'sudemi-connector' ),
-					isset( $committed['body']['would_delist'] ) ? (int) $committed['body']['would_delist'] : 0,
-					isset( $committed['body']['live_products'] ) ? (int) $committed['body']['live_products'] : 0
+					/* translators: 1: products left out, 2: products listed on sudemi before this sync, 3: link to the sudemi seller portal. */
+					__( 'The catalogue sync left out %1$d of %2$d listed products. They are temporarily unavailable on sudemi until you choose "Remove these products" or "Keep my products" in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates (%3$s). New and changed products from this sync are already live.', 'sudemi-connector' ),
+					$removed,
+					max( $listed, $removed ),
+					Sudemi_Held_Sync::portal_link()
 				)
 			);
 			return 'held';

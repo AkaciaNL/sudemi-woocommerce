@@ -115,6 +115,12 @@ class Sudemi_Requests {
 		self::$replaced[] = $list;
 	}
 }
+class Sudemi_Held_Sync {
+	public static $remembered = array();
+	public static function remember( array $body ) {
+		self::$remembered[] = $body;
+	}
+}
 class Sudemi_Orders {
 	public static function reconcile( array $handled ) {}
 	public static function remember_waiting( $pending ) {}
@@ -224,6 +230,11 @@ Sudemi_Heartbeat::run();
 $status = Sudemi_Heartbeat::status();
 check( 'heartbeat: the next good beat clears it', true === $status['connected'] && ! isset( $status['problem'] ) );
 check( 'heartbeat: a good beat without open_requests empties the stored list', array( null ) === Sudemi_Requests::$replaced );
+check( 'heartbeat: refused beats (409, 401) leave a held sync notice as it was', 1 === count( Sudemi_Held_Sync::$remembered ) );
+check( 'heartbeat: a good beat is handed to the held sync notice (absent held_sync clears it)', ! isset( Sudemi_Held_Sync::$remembered[0]['held_sync'] ) );
+$reply = array( 'code' => 200, 'body' => '{"catalogue_listed":true,"held_sync":{"removed_products":6,"listed_products":20}}' );
+Sudemi_Heartbeat::run();
+check( 'heartbeat: held_sync is handed on as it came', array( 'removed_products' => 6, 'listed_products' => 20 ) === end( Sudemi_Held_Sync::$remembered )['held_sync'] );
 
 $reply = array( 'code' => 200, 'body' => '{"catalogue_listed":true,"open_requests":[{"order_id":"x"}]}' );
 Sudemi_Heartbeat::run();

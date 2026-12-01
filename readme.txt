@@ -4,7 +4,7 @@ Tags: woocommerce, marketplace, ai, chatgpt, product feed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.14
+Stable tag: 1.4.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Use the Support page inside the plugin, or the seller guides at https://sudemi.c
 
 == Upgrade Notice ==
 
+= 1.4.15 =
+When a catalogue sync leaves out many of your products, sudemi now takes them off sale at once until you decide. The plugin shows this on your WordPress admin screens: how many products are temporarily unavailable, up to ten of their names, and a button to the seller portal.
+
 = 1.4.14 =
 When sudemi holds back a catalogue sync that would remove many products, the plugin's log now says where to confirm it: on sudemi.com, seller portal > Selling > Shops & connections > Held catalogue updates.
 
@@ -164,6 +167,11 @@ Sizes and colours of one product now show to buyers as one product with a choice
 Clearer WordPress.org description, a list of every call to sudemi (External services), and screenshots. No change in how the plugin works.
 
 == Changelog ==
+
+= 1.4.15 =
+* A catalogue sync that leaves out many of your listed products (more than 20% and at least 5, or nearly all of them) is held by sudemi, and the products it left out are now temporarily unavailable on sudemi at once: buyers cannot find or buy them until you decide. The log message says so (it no longer says nothing was changed) and links to the seller portal: Selling > Shops & connections > Held catalogue updates. Choose "Remove these products" if they are gone from your shop, or "Keep my products" to put them back on sale at once. New and changed products from the same sync are already live.
+* New notice on your WordPress admin screens while such a decision is open, for users who manage the shop: "14 of 40 products are temporarily unavailable on sudemi", up to ten of their names, and a button to the seller portal. It goes away by itself once you have decided.
+* In all twelve languages.
 
 = 1.4.14 =
 * A catalogue sync that sudemi holds back (it would remove many of your listed products at once) no longer tells you to contact sudemi support. The log now says where to release it yourself: on sudemi.com, seller portal > Selling > Shops & connections > Held catalogue updates. There you remove those products from sudemi, or keep them if they were removed from your shop by mistake. In all twelve languages.

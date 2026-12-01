@@ -26,7 +26,7 @@ jobs:
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/requests-test.php"
       - name: Variations (every "Any" value its own listing, the exact variation on the order, parent name)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/variants-test.php"
-      - name: Texts the buyer types (add-on plugins, own setting with its price, order line), version 1.4.14
+      - name: Texts the buyer types (add-on plugins, own setting with its price, order line), version 1.4.15
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/personalisation-test.php"
       - name: Product data (sale window, availability, dimensions, quantities, quantity prices)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/product-data-test.php"
@@ -34,6 +34,8 @@ jobs:
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/description-test.php"
       - name: Product photos (variation galleries from add-ons, https, at most 50)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/images-test.php"
+      - name: Held catalogue sync (products temporarily unavailable, admin notice until decided)
+        run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/held-sync-test.php"
       - name: Catalogue issues (left out, sent to sudemi, kept for the shop)
         run: docker run --rm -v "$PWD:/w" -w /w php:8.3-cli sh -c "php tests/issues-test.php"
       - name: Shipping rules (per extra item, free over an amount, never below the shop's own rate)

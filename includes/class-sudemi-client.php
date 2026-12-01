@@ -35,6 +35,20 @@ final class Sudemi_Client {
 		return untrailingslashit( $base );
 	}
 
+	/**
+	 * sudemi's seller portal on the host of the API this shop talks to (api.sudemi.com gives
+	 * sudemi.com), for what is managed there.
+	 */
+	public static function portal_url( $path = '/seller' ) {
+		$parts = wp_parse_url( self::api_base() );
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
+			return 'https://sudemi.com' . $path;
+		}
+		$host = preg_replace( '/^api\./', '', (string) $parts['host'] );
+		$port = isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '';
+		return ( isset( $parts['scheme'] ) ? $parts['scheme'] : 'https' ) . '://' . $host . $port . $path;
+	}
+
 	public static function install_id() {
 		$id = get_option( self::OPTION_INSTALL_ID );
 		return is_string( $id ) && '' !== $id ? $id : null;

@@ -897,8 +897,8 @@ msgstr "待发送的订单更新"
 msgid "Shipped, delivered or cancelled orders that sudemi has not heard about yet. They are sent again on every report until sudemi answers."
 msgstr "sudemi 尚未获知的已发货、已送达或已取消的订单。每次报到都会重新发送，直到 sudemi 回复。"
 
-msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates."
-msgstr "目录同步已暂停：它会从 sudemi 下架 %2$d 个在售商品中的 %1$d 个，因此未做任何更改。如果这些商品确实已从本店移除，请在 sudemi.com 上确认：卖家门户 > 销售 > 店铺与连接 > 已暂缓的目录更新。"
+msgid "The catalogue sync left out %1$d of %2$d listed products. They are temporarily unavailable on sudemi until you choose \"Remove these products\" or \"Keep my products\" in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates (%3$s). New and changed products from this sync are already live."
+msgstr "目录同步遗漏了 %2$d 个在售商品中的 %1$d 个。在您于 sudemi 卖家门户中选择“下架这些商品”或“保留我的商品”之前，它们在 sudemi 上暂时不可用：销售 > 店铺与连接 > 已暂缓的目录更新（%3$s）。本次同步中的新商品和更改已经上线。"
 
 msgid "WP-Cron is still visit-driven on this site. It works on busy shops, but a real cron job is more reliable."
 msgstr "本站的 WP-Cron 仍依赖访问触发。访问量大的店铺可以这样运行，但真正的定时任务更可靠。"
@@ -2451,3 +2451,20 @@ msgstr "此退款无法按所填内容发送到 sudemi：其中某个商品带�
 #, php-format
 msgid "The refund was set to %2$s instead of %1$s: sudemi gives back the units at the price paid, and an add-on charged once for the whole line only with the last unit of its item."
 msgstr "退款已设为 %2$s，而不是 %1$s：sudemi 按已付价格退还件数，整行只收一次的附加项只在退回该商品最后一件时退还。"
+
+#: includes/class-sudemi-held-sync.php
+#, php-format
+msgid "%1$d of %2$d products are temporarily unavailable on sudemi"
+msgstr "%2$d 个商品中有 %1$d 个在 sudemi 上暂时不可用"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Your shop's last full catalogue sync left these products out, so buyers cannot find or buy them on sudemi for now. Choose \"Remove these products\" if they are gone from your shop, or \"Keep my products\" to put them back on sale at once. You find this in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates."
+msgstr "您店铺最近一次完整目录同步遗漏了这些商品，因此买家目前无法在 sudemi 上找到或购买它们。如果这些商品已不在您的店铺中，请选择“下架这些商品”；如要立即恢复销售，请选择“保留我的商品”。您可以在 sudemi 卖家门户中找到：销售 > 店铺与连接 > 已暂缓的目录更新。"
+
+#: includes/class-sudemi-held-sync.php
+msgid "For example:"
+msgstr "例如："
+
+#: includes/class-sudemi-held-sync.php
+msgid "Decide in the sudemi seller portal"
+msgstr "在 sudemi 卖家门户中决定"

@@ -902,8 +902,8 @@ msgstr "تحديثات طلبات بالانتظار"
 msgid "Shipped, delivered or cancelled orders that sudemi has not heard about yet. They are sent again on every report until sudemi answers."
 msgstr "طلبات شُحنت أو سُلّمت أو أُلغيت ولم يعلم بها sudemi بعد. تُرسل مجددًا مع كل إبلاغ حتى يرد sudemi."
 
-msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates."
-msgstr "مزامنة الكتالوج معلّقة: كانت ستزيل %1$d من أصل %2$d منتجًا معروضًا على sudemi، لذلك لم يتغير شيء. إذا كانت هذه المنتجات قد أُزيلت فعلًا من هذا المتجر، فأكّد ذلك على sudemi.com: بوابة البائعين > البيع > المتاجر والاتصالات > تحديثات الكتالوج المعلّقة."
+msgid "The catalogue sync left out %1$d of %2$d listed products. They are temporarily unavailable on sudemi until you choose \"Remove these products\" or \"Keep my products\" in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates (%3$s). New and changed products from this sync are already live."
+msgstr "تركت مزامنة الكتالوج %1$d من أصل %2$d منتجًا معروضًا. هذه المنتجات غير متاحة مؤقتًا على sudemi حتى تختار \"إزالة هذه المنتجات\" أو \"الإبقاء على منتجاتي\" في بوابة البائعين على sudemi: البيع > المتاجر والاتصالات > تحديثات الكتالوج المعلّقة (%3$s). المنتجات الجديدة والمعدّلة من هذه المزامنة متاحة بالفعل."
 
 msgid "WP-Cron is still visit-driven on this site. It works on busy shops, but a real cron job is more reliable."
 msgstr "ما زال WP-Cron في هذا الموقع يعتمد على الزيارات. هذا يعمل في المتاجر المزدحمة، لكن مهمة cron حقيقية أكثر موثوقية."
@@ -2486,3 +2486,20 @@ msgstr "لا يمكن إرسال هذا الاسترداد إلى sudemi كما 
 #, php-format
 msgid "The refund was set to %2$s instead of %1$s: sudemi gives back the units at the price paid, and an add-on charged once for the whole line only with the last unit of its item."
 msgstr "تم ضبط الاسترداد على %2$s بدلًا من %1$s: يرد sudemi القطع بالسعر المدفوع، والإضافة المحتسبة مرة واحدة للسطر بأكمله لا تُرد إلا مع آخر قطعة من المنتج."
+
+#: includes/class-sudemi-held-sync.php
+#, php-format
+msgid "%1$d of %2$d products are temporarily unavailable on sudemi"
+msgstr "%1$d من أصل %2$d منتجًا غير متاحة مؤقتًا على sudemi"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Your shop's last full catalogue sync left these products out, so buyers cannot find or buy them on sudemi for now. Choose \"Remove these products\" if they are gone from your shop, or \"Keep my products\" to put them back on sale at once. You find this in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates."
+msgstr "تركت آخر مزامنة كاملة لكتالوج متجرك هذه المنتجات، لذلك لا يستطيع المشترون العثور عليها أو شراؤها على sudemi في الوقت الحالي. اختر \"إزالة هذه المنتجات\" إذا لم تعد في متجرك، أو \"الإبقاء على منتجاتي\" لإعادتها إلى البيع فورًا. تجد ذلك في بوابة البائعين على sudemi: البيع > المتاجر والاتصالات > تحديثات الكتالوج المعلّقة."
+
+#: includes/class-sudemi-held-sync.php
+msgid "For example:"
+msgstr "على سبيل المثال:"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Decide in the sudemi seller portal"
+msgstr "قرّر في بوابة البائعين على sudemi"

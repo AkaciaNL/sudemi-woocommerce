@@ -898,8 +898,8 @@ msgstr "Aggiornamenti ordini in attesa"
 msgid "Shipped, delivered or cancelled orders that sudemi has not heard about yet. They are sent again on every report until sudemi answers."
 msgstr "Ordini spediti, consegnati o annullati di cui sudemi non sa ancora nulla. Vengono inviati di nuovo a ogni segnalazione finché sudemi non risponde."
 
-msgid "The catalogue sync is on hold: it would remove %1$d of %2$d listed products from sudemi, so nothing was changed. If those products really were removed from this shop, confirm it on sudemi.com: seller portal > Selling > Shops & connections > Held catalogue updates."
-msgstr "La sincronizzazione del catalogo è in attesa: rimuoverebbe da sudemi %1$d dei %2$d prodotti pubblicati, quindi non è stato cambiato nulla. Se quei prodotti sono stati davvero rimossi da questo negozio, confermalo su sudemi.com: portale venditori > Vendite > Negozi e collegamenti > Aggiornamenti del catalogo trattenuti."
+msgid "The catalogue sync left out %1$d of %2$d listed products. They are temporarily unavailable on sudemi until you choose \"Remove these products\" or \"Keep my products\" in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates (%3$s). New and changed products from this sync are already live."
+msgstr "La sincronizzazione del catalogo ha lasciato fuori %1$d dei %2$d prodotti pubblicati. Sono temporaneamente non disponibili su sudemi finché non scegli \"Rimuovi questi prodotti\" o \"Mantieni i miei prodotti\" nel portale venditori di sudemi: Vendite > Negozi e collegamenti > Aggiornamenti del catalogo trattenuti (%3$s). I prodotti nuovi e modificati di questa sincronizzazione sono già online."
 
 msgid "WP-Cron is still visit-driven on this site. It works on busy shops, but a real cron job is more reliable."
 msgstr "Su questo sito WP-Cron dipende ancora dalle visite. Funziona per i negozi molto visitati, ma un vero cron job è più affidabile."
@@ -2458,3 +2458,20 @@ msgstr "Questo rimborso non può essere inviato a sudemi così com'è: un artico
 #, php-format
 msgid "The refund was set to %2$s instead of %1$s: sudemi gives back the units at the price paid, and an add-on charged once for the whole line only with the last unit of its item."
 msgstr "Il rimborso è stato impostato a %2$s invece di %1$s: sudemi restituisce le unità al prezzo pagato, e un'aggiunta addebitata una sola volta per l'intera riga solo con l'ultima unità dell'articolo."
+
+#: includes/class-sudemi-held-sync.php
+#, php-format
+msgid "%1$d of %2$d products are temporarily unavailable on sudemi"
+msgstr "%1$d dei %2$d prodotti sono temporaneamente non disponibili su sudemi"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Your shop's last full catalogue sync left these products out, so buyers cannot find or buy them on sudemi for now. Choose \"Remove these products\" if they are gone from your shop, or \"Keep my products\" to put them back on sale at once. You find this in the sudemi seller portal: Selling > Shops & connections > Held catalogue updates."
+msgstr "L'ultima sincronizzazione completa del catalogo del tuo negozio ha lasciato fuori questi prodotti, quindi per ora gli acquirenti non possono trovarli né acquistarli su sudemi. Scegli \"Rimuovi questi prodotti\" se non sono più nel tuo negozio, oppure \"Mantieni i miei prodotti\" per rimetterli subito in vendita. Lo trovi nel portale venditori di sudemi: Vendite > Negozi e collegamenti > Aggiornamenti del catalogo trattenuti."
+
+#: includes/class-sudemi-held-sync.php
+msgid "For example:"
+msgstr "Ad esempio:"
+
+#: includes/class-sudemi-held-sync.php
+msgid "Decide in the sudemi seller portal"
+msgstr "Decidi nel portale venditori di sudemi"

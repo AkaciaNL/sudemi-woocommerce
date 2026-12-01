@@ -36,6 +36,8 @@ final class Sudemi_Admin {
 		add_action( 'admin_notices', array( __CLASS__, 'render_order_screen_request' ) );
 		// Orders from sudemi waiting for an answer, on every admin screen (1.4.5).
 		add_action( 'admin_notices', array( __CLASS__, 'render_waiting_orders' ) );
+		// Products taken off sale by a held catalogue sync, until the owner decides (1.4.15).
+		add_action( 'admin_notices', array( 'Sudemi_Held_Sync', 'render_notice' ) );
 		Sudemi_Admin_Manage::boot();
 		Sudemi_Admin_Insights::boot();
 	}
@@ -179,13 +181,7 @@ final class Sudemi_Admin {
 
 	/** sudemi's seller portal, for what is managed there (company details, payout account). */
 	public static function portal_url( $path = '/seller' ) {
-		$parts = wp_parse_url( Sudemi_Client::api_base() );
-		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
-			return 'https://sudemi.com' . $path;
-		}
-		$host = preg_replace( '/^api\./', '', (string) $parts['host'] );
-		$port = isset( $parts['port'] ) ? ':' . (int) $parts['port'] : '';
-		return ( isset( $parts['scheme'] ) ? $parts['scheme'] : 'https' ) . '://' . $host . $port . $path;
+		return Sudemi_Client::portal_url( $path );
 	}
 
 	/**
@@ -1125,6 +1121,7 @@ final class Sudemi_Admin {
 		Sudemi_Order_Calls::forget();
 		Sudemi_Challenge::forget();
 		Sudemi_Requests::forget();
+		Sudemi_Held_Sync::forget();
 		Sudemi_Changes::forget();
 		delete_transient( Sudemi_Insights::CHECKOUT_CACHE );
 		delete_option( Sudemi_Client::OPTION_INSTALL_ID );
