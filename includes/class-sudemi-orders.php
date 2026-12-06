@@ -1889,10 +1889,12 @@ class Sudemi_Orders {
 		$remaining = self::minor_of( $order->get_remaining_refund_amount(), $currency );
 		if ( 'refuse' === $plan['action'] || $plan['expected'] > $remaining ) {
 			throw new Exception(
-				sprintf(
-					/* translators: %s: the amount sudemi gives back for the units, for example "€10.50". */
-					__( 'This refund cannot be sent to sudemi as entered: an item in it has an add-on charged once for the whole line, which goes back only with the last unit. Refund the units of the items alone (sudemi gives back %s for them), and shipping or any other amount as a separate refund without quantities.', 'sudemi-connector' ),
-					self::price_text( $plan['expected'], $currency )
+				esc_html(
+					sprintf(
+						/* translators: %s: the amount sudemi gives back for the units, for example "€10.50". */
+						__( 'This refund cannot be sent to sudemi as entered: an item in it has an add-on charged once for the whole line, which goes back only with the last unit. Refund the units of the items alone (sudemi gives back %s for them), and shipping or any other amount as a separate refund without quantities.', 'sudemi-connector' ),
+						self::price_text( $plan['expected'], $currency )
+					)
 				)
 			);
 		}

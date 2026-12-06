@@ -922,7 +922,6 @@ final class Sudemi_Addons {
 				'orderby'          => 'meta_value_num',
 				'meta_key'         => '_priority', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- the add-on groups only, a handful of posts.
 				'order'            => 'ASC',
-				'suppress_filters' => true,
 			)
 		);
 		$cats = wp_get_post_terms( $product_id, 'product_cat', array( 'fields' => 'ids' ) );
