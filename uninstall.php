@@ -31,6 +31,7 @@ delete_option( 'sudemi_log' );
 delete_option( 'sudemi_status' );
 delete_option( 'sudemi_open_requests' );
 delete_option( 'sudemi_held_sync' );
+delete_metadata( 'user', 0, 'sudemi_dismissed_notices', '', true );
 delete_option( 'sudemi_auto_confirm' );
 delete_option( 'sudemi_waiting_orders' );
 delete_option( 'sudemi_heartbeat_seconds' );

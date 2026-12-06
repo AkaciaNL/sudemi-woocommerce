@@ -52,7 +52,23 @@ class Sudemi_Client {
 	}
 }
 
+$GLOBALS['screen'] = 'dashboard';
+function get_current_screen() {
+	return (object) array( 'id' => $GLOBALS['screen'] );
+}
+function wc_get_screen_ids() {
+	return array( 'woocommerce_page_wc-settings', 'edit-product' );
+}
+function get_current_user_id() {
+	return 7;
+}
+$GLOBALS['meta'] = array();
+function get_user_meta( $id, $k, $single = false ) {
+	return isset( $GLOBALS['meta'][ $id ][ $k ] ) ? $GLOBALS['meta'][ $id ][ $k ] : '';
+}
+
 require __DIR__ . '/../includes/class-sudemi-held-sync.php';
+require __DIR__ . '/../includes/class-sudemi-notices.php';
 
 $failures = 0;
 function expect( $label, $got, $want ) {
@@ -111,7 +127,7 @@ expect( 'notice: the first example', false !== strpos( $html, '<li>Blue T-shirt<
 expect( 'notice: ten examples, no more', substr_count( $html, '<li>' ), 10 );
 expect( 'notice: the 11th example is not shown', false !== strpos( $html, 'Product 11' ), false );
 expect( 'notice: a product name is escaped', false === strpos( $html, '<script>' ) && false !== strpos( $html, '&lt;script&gt;' ), true );
-expect( 'notice: a warning notice', 0 === strpos( $html, '<div class="notice notice-warning sudemi-held-sync">' ), true );
+expect( 'notice: a warning notice', 0 === strpos( $html, '<div class="notice notice-warning sudemi-held-sync is-dismissible sudemi-dismissible"' ), true );
 
 // Only for users who manage the shop.
 $GLOBALS['can'] = false;
@@ -140,12 +156,32 @@ expect( 'held_sync not an object: nothing stored', get_option( Sudemi_Held_Sync:
 Sudemi_Held_Sync::remember( array( 'held_sync' => array( 'removed_products' => 0 ) ) );
 expect( 'held_sync with 0 products: no notice', notice(), '' );
 
+// WordPress.org Guideline 11 (1.4.16): dashboard, WooCommerce and sudemi screens only; dismissible;
+// back for a new held sync.
+Sudemi_Held_Sync::remember( $beat );
+expect( 'scope: shown on the dashboard', '' !== notice(), true );
+expect( 'scope: dismissible, carries what it covers', false !== strpos( notice(), 'is-dismissible sudemi-dismissible" data-sudemi-notice="held" data-sudemi-key="' ), true );
+$GLOBALS['screen'] = 'edit-post';
+expect( 'scope: not on the posts screen', notice(), '' );
+$GLOBALS['screen'] = 'woocommerce_page_wc-settings';
+expect( 'scope: shown on a WooCommerce screen', '' !== notice(), true );
+$GLOBALS['screen'] = 'toplevel_page_sudemi';
+expect( 'scope: shown on the sudemi pages', '' !== notice(), true );
+$GLOBALS['meta'][7][ Sudemi_Notices::META ] = array( 'held' => Sudemi_Notices::key( 'held', Sudemi_Held_Sync::current() ) );
+expect( 'dismissed: hidden for this user', notice(), '' );
+$next = $beat;
+$next['held_sync']['sync_id'] = 'another-sync';
+Sudemi_Held_Sync::remember( $next );
+expect( 'dismissed: a new held sync brings it back', '' !== notice(), true );
+$GLOBALS['meta'] = array();
+$GLOBALS['screen'] = 'dashboard';
+
 // Disconnecting forgets it.
 Sudemi_Held_Sync::remember( $beat );
 Sudemi_Held_Sync::forget();
 expect( 'forget: no notice', notice(), '' );
 
-// Wiring: the heartbeat hands every 200 answer on; the admin shows the notice on every screen;
+// Wiring: the heartbeat hands every 200 answer on; the admin hooks the notice (scoped above);
 // disconnecting and uninstalling forget it.
 $root = dirname( __DIR__ );
 expect( 'heartbeat: remember( $body ) after a good answer', false !== strpos( (string) file_get_contents( $root . '/includes/class-sudemi-heartbeat.php' ), 'Sudemi_Held_Sync::remember( $body );' ), true );

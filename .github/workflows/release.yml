@@ -57,6 +57,37 @@ jobs:
           cat "$zip.sha256"; ls -l "$zip"
           echo "ZIP=$zip" >> "$GITHUB_ENV"
 
+      # WordPress.org (review 2026-12): no bundled .po/.mo there; translations come as language
+      # packs from translate.wordpress.org. Same files otherwise; languages/ keeps the .pot.
+      # sudemi.com keeps serving the release zip, with all twelve languages bundled.
+      - name: Build the WordPress.org zip
+        run: |
+          set -eu
+          wporg="sudemi-connector-$VERSION-wordpress-org.zip"
+          python3 - "$ZIP" "$wporg" <<'PY'
+          import re, sys, zipfile
+          src, dst = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+              for item in zin.infolist():
+                  if re.match(r"sudemi-connector/languages/.*\.(po|mo|l10n\.php)$", item.filename):
+                      continue
+                  zout.writestr(item, zin.read(item.filename))
+          PY
+          python3 -c 'import sys, zipfile; n = zipfile.ZipFile(sys.argv[1]).namelist(); bad = [f for f in n if f.endswith((".po", ".mo"))]; assert not bad, bad; assert "sudemi-connector/languages/sudemi-connector.pot" in n' "$wporg"
+          sha256sum "$wporg" > "$wporg.sha256"
+          cat "$wporg.sha256"; ls -l "$wporg"
+          echo "WPORG_ZIP=$wporg" >> "$GITHUB_ENV"
+
+      # A workflow artifact, not a release asset: sudemi.com's fetch_releases.py takes the one
+      # .zip of a release.
+      - name: Keep the WordPress.org zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-org-zip
+          path: |
+            ${{ env.WPORG_ZIP }}
+            ${{ env.WPORG_ZIP }}.sha256
+
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}

@@ -106,7 +106,8 @@ final class Sudemi_Held_Sync {
 	}
 
 	/**
-	 * The notice, on every admin screen, for users who manage the shop: how many products are
+	 * The notice, on the dashboard, WooCommerce and sudemi screens (dismissible, back for a new
+	 * held sync), for users who manage the shop: how many products are
 	 * temporarily unavailable on sudemi, up to ten of their names, and the way to decide.
 	 */
 	public static function render_notice() {
@@ -114,10 +115,12 @@ final class Sudemi_Held_Sync {
 			return;
 		}
 		$held = self::current();
-		if ( null === $held ) {
+		if ( null === $held || ! Sudemi_Notices::should_show( Sudemi_Notices::HELD, $held ) ) {
 			return;
 		}
-		echo '<div class="notice notice-warning sudemi-held-sync"><p><strong>'
+		echo '<div class="notice notice-warning sudemi-held-sync ' . esc_attr( Sudemi_Notices::CLASSES ) . '"'
+			. Sudemi_Notices::data_attributes( Sudemi_Notices::HELD, $held ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in data_attributes().
+			. '><p><strong>'
 			. esc_html(
 				sprintf(
 					/* translators: 1: products taken off sale, 2: products listed on sudemi before this sync. */

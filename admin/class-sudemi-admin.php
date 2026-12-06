@@ -51,10 +51,14 @@ final class Sudemi_Admin {
 			return;
 		}
 		$waiting = Sudemi_Orders::waiting();
-		if ( empty( $waiting ) ) {
+		// Dashboard, WooCommerce and sudemi screens only, dismissible (WordPress.org Guideline 11);
+		// the menu keeps the count on every screen.
+		if ( empty( $waiting ) || ! Sudemi_Notices::should_show( Sudemi_Notices::WAITING, $waiting ) ) {
 			return;
 		}
-		echo '<div class="notice notice-warning sudemi-waiting-orders"><p><strong>'
+		echo '<div class="notice notice-warning sudemi-waiting-orders ' . esc_attr( Sudemi_Notices::CLASSES ) . '"'
+			. Sudemi_Notices::data_attributes( Sudemi_Notices::WAITING, $waiting ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in data_attributes().
+			. '><p><strong>'
 			. esc_html( sprintf( /* translators: %d: number of orders. */ __( 'Orders from sudemi waiting for your answer: %d', 'sudemi-connector' ), count( $waiting ) ) )
 			. '</strong></p><ul>';
 		foreach ( array_slice( $waiting, 0, 10 ) as $order ) {

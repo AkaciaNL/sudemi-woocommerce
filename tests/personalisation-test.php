@@ -345,19 +345,19 @@ expect( 'a required unread plugin: not listed, the message says the options coul
 $scr = Sudemi_Personalisation::screen( array( $un[0] ) );
 expect( 'an optional unread plugin: a warning, still listed', array( $scr['blocked'], array_keys( $scr['left_out'] ) ), array( null, array( 'Add-on plugin woocommerce-product-options' ) ) );
 
-// The plugin version (1.4.15: held catalogue syncs, products temporarily unavailable, admin notice).
+// The plugin version (1.4.16: sudemi notices on the dashboard, WooCommerce and sudemi screens only, dismissible).
 $sudemi_version = '';
 foreach ( file( __DIR__ . '/../sudemi-connector.php' ) as $line ) {
 	if ( preg_match( "/define\\( 'SUDEMI_VERSION', '([0-9.]+)' \\)/", $line, $m ) ) {
 		$sudemi_version = $m[1];
 	}
 }
-expect( 'the plugin version is 1.4.15', $sudemi_version, '1.4.15' );
+expect( 'the plugin version is 1.4.16', $sudemi_version, '1.4.16' );
 $readme = (string) file_get_contents( __DIR__ . '/../readme.txt' );
-expect( 'readme.txt: stable tag 1.4.15', 1 === preg_match( '/^Stable tag: 1\.4\.15$/m', $readme ), true );
-expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.15', 2 === substr_count( $readme, '= 1.4.15 =' ), true );
+expect( 'readme.txt: stable tag 1.4.16', 1 === preg_match( '/^Stable tag: 1\.4\.16$/m', $readme ), true );
+expect( 'readme.txt: an upgrade notice and a changelog entry for 1.4.16', 2 === substr_count( $readme, '= 1.4.16 =' ), true );
 $header = (string) file_get_contents( __DIR__ . '/../sudemi-connector.php' );
-expect( 'plugin header: Version 1.4.15', 1 === preg_match( '/^ \* Version:\s+1\.4\.15$/m', $header ), true );
+expect( 'plugin header: Version 1.4.16', 1 === preg_match( '/^ \* Version:\s+1\.4\.16$/m', $header ), true );
 
 // 1.4.14/1.4.15: a held catalogue sync sends the shop owner to the seller portal, not to support.
 $sync_src = (string) file_get_contents( __DIR__ . '/../includes/class-sudemi-sync.php' );

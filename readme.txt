@@ -4,7 +4,7 @@ Tags: woocommerce, marketplace, ai, chatgpt, product feed
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.4.15
+Stable tag: 1.4.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,6 +126,9 @@ Use the Support page inside the plugin, or the seller guides at https://sudemi.c
 
 == Upgrade Notice ==
 
+= 1.4.16 =
+sudemi notices about waiting orders and held catalogue syncs now show only on the dashboard, the WooCommerce screens and the sudemi pages, and you can dismiss them.
+
 = 1.4.15 =
 When a catalogue sync leaves out many of your products, sudemi now takes them off sale at once until you decide. The plugin shows this on your WordPress admin screens: how many products are temporarily unavailable, up to ten of their names, and a button to the seller portal.
 
@@ -167,6 +170,11 @@ Sizes and colours of one product now show to buyers as one product with a choice
 Clearer WordPress.org description, a list of every call to sudemi (External services), and screenshots. No change in how the plugin works.
 
 == Changelog ==
+
+= 1.4.16 =
+* The notices about orders waiting for your answer and about products temporarily unavailable on sudemi now show only on the WordPress dashboard, the WooCommerce screens and the sudemi pages, no longer on every admin screen.
+* You can dismiss them. A dismissed notice comes back only when something new happens: a new order waiting for your answer, or a new held catalogue sync. The sudemi menu keeps showing the number of waiting orders.
+* The "WooCommerce must be active" notice shows on the plugins screen and the dashboard only.
 
 = 1.4.15 =
 * A catalogue sync that leaves out many of your listed products (more than 20% and at least 5, or nearly all of them) is held by sudemi, and the products it left out are now temporarily unavailable on sudemi at once: buyers cannot find or buy them until you decide. The log message says so (it no longer says nothing was changed) and links to the seller portal: Selling > Shops & connections > Held catalogue updates. Choose "Remove these products" if they are gone from your shop, or "Keep my products" to put them back on sale at once. New and changed products from the same sync are already live.

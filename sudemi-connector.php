@@ -3,7 +3,7 @@
  * Plugin Name:       sudemi Connector
  * Plugin URI:        https://sudemi.com/integrations/woocommerce
  * Description:       Lists this shop's products on sudemi, so an AI assistant can find them and send buyers to you. You stay the merchant of record.
- * Version:           1.4.15
+ * Version:           1.4.16
  * Requires at least: 6.2
  * Requires PHP:      8.0
  * Author:            Akacia
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SUDEMI_VERSION', '1.4.15' );
+define( 'SUDEMI_VERSION', '1.4.16' );
 define( 'SUDEMI_PLUGIN_FILE', __FILE__ );
 define( 'SUDEMI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -50,6 +50,7 @@ require_once SUDEMI_PLUGIN_DIR . 'includes/class-sudemi-heartbeat.php';
 require_once SUDEMI_PLUGIN_DIR . 'includes/class-sudemi-support.php';
 require_once SUDEMI_PLUGIN_DIR . 'includes/class-sudemi-requests.php';
 require_once SUDEMI_PLUGIN_DIR . 'includes/class-sudemi-insights.php';
+require_once SUDEMI_PLUGIN_DIR . 'includes/class-sudemi-notices.php';
 
 if ( is_admin() ) {
 	require_once SUDEMI_PLUGIN_DIR . 'admin/class-sudemi-admin.php';
@@ -106,6 +107,11 @@ add_action(
 			add_action(
 				'admin_notices',
 				function () {
+					// The plugins screen and the dashboard only (WordPress.org Guideline 11).
+					$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+					if ( ! $screen || ! in_array( $screen->id, array( 'plugins', 'plugins-network', 'dashboard' ), true ) ) {
+						return;
+					}
 					echo '<div class="notice notice-error"><p>'
 						. esc_html__( 'sudemi Connector needs WooCommerce to be active.', 'sudemi-connector' )
 						. '</p></div>';
@@ -126,6 +132,7 @@ add_action(
 		Sudemi_Manage::boot();
 		if ( is_admin() ) {
 			Sudemi_Admin::boot();
+			Sudemi_Notices::boot();
 			Sudemi_Withdrawal::boot();
 			Sudemi_Personalisation::boot();
 		}
